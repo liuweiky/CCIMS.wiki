@@ -103,6 +103,69 @@ MainWindow::MainWindow(QWidget *parent) :
 ```
 ### 2. json相关代码示例
 ```c++
+//由链表生成 json
+jsonxx::Array CCMIS::LinkListToJson(Information* info_list)
+{
+    jsonxx::Array array;
+
+    Information* i = info_list->next;
+    while (i != NULL) {
+        jsonxx::Object obj;
+
+        obj << JSON_KEY_TAG << i->tag;
+        obj << JSON_KEY_YEAR << i->year;
+        obj << JSON_KEY_MONTH << i->month;
+        obj << JSON_KEY_DAY << i->day;
+        obj << JSON_KEY_HOUR << i->hour;
+        obj << JSON_KEY_MINUTE << i->minute;
+        obj << JSON_KEY_SECOND << i->second;
+        obj << JSON_KEY_ONUMBER << i->Onumber;
+        obj << JSON_KEY_INUMBER << i->Inumber;
+        obj << JSON_KEY_MONEY << i->money;
+        array << obj;
+        i=i->next;
+    }
+    return array;
+}
+
+//由本地读取的 json 建立链表
+bool CCMIS::ReadInf(string filename)
+{
+    string fileALLReadIn = ReadAllFileToQString(filename);
+
+    if (!fileALLReadIn.empty()) {
+        jsonxx::Array array;
+        array.parse(fileALLReadIn);             //解析 json
+        for (unsigned long i = 0; i < array.size(); i++)  //迭代构造
+        {
+            Information* info = new Information();
+
+            info->tag = array.get<jsonxx::Object>(i).
+                    get<jsonxx::String>(JSON_KEY_TAG);
+            info->year = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_YEAR);
+            info->month = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_MONTH);
+            info->day = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_DAY);
+            info->hour = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_HOUR);
+            info->minute = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_MINUTE);
+            info->second = array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_SECOND);
+            info->Inumber= array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_INUMBER);
+            info->Onumber= array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_ONUMBER);
+            info->money= array.get<jsonxx::Object>(i).
+                    get<jsonxx::Number>(JSON_KEY_MONEY);
+
+            InsertInf(info);
+        }
+    }
+    return true;
+}
 
 ```
 ### 3. 表格功能基本代码示例
