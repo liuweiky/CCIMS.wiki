@@ -51,7 +51,10 @@
 * 在读取数据上，利用json简洁和清晰的层次结构，易于人阅读和编写，同时也易于机器解析和生成，从而有效地提升了效率。在面对上万数据处理时，通过另开读取线程的方式，缓减ui界面的运行压力。
 * 在数据处理上，严格判断了相关数据的条件，基于链表，进行了整体的数据排序与筛选。其中三个表的存储模式，在数据冗余和处理时间上达成了较好的平衡，提高了程序的可靠性。对关键事件的处理上，用嵌套的判断语句严格判断与执行，保证了程序的可靠性。
 ## 4. 程序代码与注释
+1. 界面代码示例
+* mainwindow.h
 ```c++
+//qt库的基本运用
 namespace Ui {
 class MainWindow;
 }
@@ -64,19 +67,18 @@ public:
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();
 
+//信号，用于产生相关事件
 public slots:
     void time_dispose();
     void on_pushButton_clicked();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
-    //这里我mac直接关出现一次提示，command+Q出现两次，目前不知为何
 
 private:
     Ui::MainWindow *ui;
     CCMIS* mCCMIS;
 };
-
 ```
 ## 5. 实验结果与分析
 ### 刘威：
