@@ -166,13 +166,29 @@ bool CCMIS::ReadInf(string filename)
     }
     return true;
 }
-
 ```
 ### 3. 表格功能基本代码示例
 ```c++
 
 ```
-### 4. 数据处理代码示例
+### 4. 链表插入算法示例
+```c++
+void CCMIS::InsertInf(Information* tempinf)
+{
+    Information* in = mInfo;
+
+    while (in->next != NULL &&
+           Information::InfoToDateTime(in->next) < Information::InfoToDateTime(tempinf)) {
+        in = in->next;
+    }
+
+    tempinf->next = in->next;
+    in->next = tempinf;
+
+    totalInfoCount++;
+}
+```
+### 5. 数据处理代码示例
 ```c++
 
 ```
