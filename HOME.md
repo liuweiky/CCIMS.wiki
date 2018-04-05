@@ -80,6 +80,39 @@ private:
     CCMIS* mCCMIS;
 };
 ```
+* mainwindow.cpp
+```c++
+MainWindow::MainWindow(QWidget *parent) :
+    QMainWindow(parent),
+    ui(new Ui::MainWindow)
+{
+    ui->setupUi(this);
+
+    mCCMIS = new CCMIS();
+
+    //时间处理
+    QTimer *timer = new QTimer(this);
+    connect(timer,SIGNAL(timeout()),this,SLOT(time_dispose()));//信号槽机制
+    timer->start(60000);
+
+    //限制输入    
+    QRegExp regx("[0-9]+$");//正则表达式，只允许输入0~9
+    QValidator *validator = new QRegExpValidator(regx, ui->UserNameLineEdit);
+    ui->UserNameLineEdit->setValidator(validator);//界面输入控制
+}
+```
+2. json相关代码示例
+```c++
+
+```
+3. 表格功能基本代码示例
+```c++
+
+```
+4. 数据处理代码示例
+```c++
+
+```
 ## 5. 实验结果与分析
 ### 刘威：
 刘威的话
