@@ -188,7 +188,31 @@ void CCMIS::InsertInf(Information* tempinf)
     totalInfoCount++;
 }
 ```
-### 5. 数据处理代码示例
+### 5. 链表删除算法示例
+```c++
+void CCMIS::DeleteInf(Information *tempinf)
+{
+    if (tempinf == NULL)
+        return;
+
+    Information* i = mInfo;
+    while (i != NULL) {
+        if (i->next == tempinf)
+            break;
+        i = i->next;
+    }
+
+    if (i != NULL)
+    {
+        qDebug()<<QString::fromLocal8Bit(i->tag.data());
+        i->next = tempinf->next;
+        delete tempinf;
+
+        totalInfoCount--;
+    }
+}
+```
+### 6. 数据处理代码示例
 ```c++
 
 ```
