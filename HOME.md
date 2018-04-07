@@ -221,7 +221,7 @@ void CCMIS::DeleteInf(Information *tempinf)
 ### 1. 登陆窗口
 * 主窗口
 
-  ![MainWindow](\images\MainWindow.png)
+  ![MainWindow](https://github.com/Kingrealer/CCIMS/wiki/images/MainWindow.png)
 
 ### 2. 管理员窗口
 * 主窗口
