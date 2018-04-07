@@ -220,6 +220,8 @@ void CCMIS::DeleteInf(Information *tempinf)
 ## 5. 实验结果与分析
 ### 1. 登陆窗口
 * 主窗口
+
+  ![Alt text](/images/MainWindow.png "MainWindow")
 ### 2. 管理员窗口
 * 主窗口
 * 查询窗口
