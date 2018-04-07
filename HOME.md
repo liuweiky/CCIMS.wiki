@@ -264,3 +264,11 @@ void CCMIS::DeleteInf(Information *tempinf)
 
   ![UserRechargeWindow](https://github.com/Kingrealer/CCIMS/wiki/images/UserRechargeWindow.png)
 ### 6. 其他
+
+- 信息改动弹窗
+
+  ![AdministratorAddDialog](https://github.com/Kingrealer/CCIMS/wiki/images/AdministratorAddDialog.png)
+
+- 进度条
+
+  ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
