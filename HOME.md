@@ -225,16 +225,42 @@ void CCMIS::DeleteInf(Information *tempinf)
 
 ### 2. 管理员窗口
 * 主窗口
+
+  ![AdministratorMainWindow](https://github.com/Kingrealer/CCIMS/wiki/images/AdministratorMainWindow.png)
+
 * 查询窗口
+
+  ![AdministratorSCWindow](https://github.com/Kingrealer/CCIMS/wiki/images/AdministratorSCWindow.png)
+
 * 工作窗口
+
+  ![AdministratorLeadWindow](https://github.com/Kingrealer/CCIMS/wiki/images/AdministratorLeadWindow.png)
 ### 3. 场所（总商店）窗口
 * 主窗口
+
+  ![PlaceMainWindow](https://github.com/Kingrealer/CCIMS/wiki/images/PlaceMainWindow.png)
 ### 4. 商店窗口
 * 主窗口
+
+  ![ShopMainWindow](https://github.com/Kingrealer/CCIMS/wiki/images/ShopMainWindow.png)
+
 * 查询窗口
+
+  ![ShopSearchWindow](https://github.com/Kingrealer/CCIMS/wiki/images/ShopSearchWindow.png)
+
 * 工作窗口
+
+  ![ShopServiceWindow](https://github.com/Kingrealer/CCIMS/wiki/images/ShopServiceWindow.png)
 ### 5. 用户窗口
 * 主窗口
+
+  ![UserMainWindow](https://github.com/Kingrealer/CCIMS/wiki/images/UserMainWindow.png)
+
 * 查询窗口
+
+  ![UserSearchWindow](https://github.com/Kingrealer/CCIMS/wiki/images/UserSearchWindow.png)
+
 * 工作窗口
+
+  ![UserRechargeWindow](https://github.com/Kingrealer/CCIMS/wiki/images/UserRechargeWindow.png)
 ### 6. 其他
