@@ -178,7 +178,8 @@ void CCMIS::InsertInf(Information* tempinf)
     Information* in = mInfo;
 
     while (in->next != NULL &&
-           Information::InfoToDateTime(in->next) < Information::InfoToDateTime(tempinf)) {
+           Information::InfoToDateTime(in->next) < 
+           Information::InfoToDateTime(tempinf)) {
         in = in->next;
     }
 
