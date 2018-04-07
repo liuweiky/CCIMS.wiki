@@ -181,7 +181,7 @@ void CCMIS::DeleteInf(Information *tempinf)
 ```c++
 
 ```
-## 5. 实验结果
+## 4. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
 
@@ -236,4 +236,4 @@ void CCMIS::DeleteInf(Information *tempinf)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 6. 总结
+## 5. 总结
