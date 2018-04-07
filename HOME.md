@@ -221,6 +221,8 @@ void CCMIS::DeleteInf(Information *tempinf)
 ### 1. 登陆窗口
 * 主窗口
 
+  ![MainWindow](\images\MainWindow.png)
+
 ### 2. 管理员窗口
 * 主窗口
 * 查询窗口
