@@ -42,60 +42,62 @@
   * 在关键信息的输入上，用正则表达式方式禁止非法输入，同时多重条件判断也增强了输入可靠性。
 
 ## 4. 函数原型表
-1. 结构体定义
-    * 消费信息结点 
-        ``` c++
-        struct Information
-        {
-            std::string  tag;       //流水号
-            unsigned int year;      //年
-            unsigned int month;     //月
-            unsigned int day;       //日
-            unsigned int hour;      //时
-            unsigned int minute;    //分
-            unsigned int second;    //秒
-            unsigned int Onumber;   //出账卡号
-            unsigned int Inumber;   //收账卡号
-            unsigned int money;     //交易额
-            Information* next;      //下个结点
-        }；
-        ```
+### 1. 结构体定义
 
-        * 消费信息相关函数
+* 消费信息结点 
+    ``` c++
+    struct Information
+    {
+        std::string  tag;       //流水号
+        unsigned int year;      //年
+        unsigned int month;     //月
+        unsigned int day;       //日
+        unsigned int hour;      //时
+        unsigned int minute;    //分
+        unsigned int second;    //秒
+        unsigned int Onumber;   //出账卡号
+        unsigned int Inumber;   //收账卡号
+        unsigned int money;     //交易额
+        Information* next;      //下个结点
+    }；
+    ```
 
-            ```c++
-            //拷贝一条消费信息，从源src到目的dst
-            static void CopyOneInfo
-                   (const Information* src,Information* dst);   //复制信息
-            //提取信息金钱
-            static QString InfoToMoneyStr(Information* one_info);  
-            //提取信息日期
-            static QDateTime InfoToDateTime(Information* one_info); 
-            ```
-    * 商户结点
+    * 消费信息相关函数
 
         ```c++
-        struct Shop
-        {
-            int         number;     //卡号
-            QString     name;       //用户名
-            std::string password;   //密码
-            Shop*       next;       //下个结点
-        };
+        //拷贝一条消费信息，从源src到目的dst
+        static void CopyOneInfo
+               (const Information* src,Information* dst);   //复制信息
+        //提取信息金钱
+        static QString InfoToMoneyStr(Information* one_info);  
+        //提取信息日期
+        static QDateTime InfoToDateTime(Information* one_info); 
         ```
-     * 用户结点   
-        ```c++
-        struct User
-        {
-            int         number;     //卡号
-            QString     name;       //用户名
-            std::string password;   //密码
-            int         balance;    //余额
-            int         coupon;     //劵
-            User*       next;       //下个结点
-        };
-        ```
-2. 后端系统函数 
+* 商户结点
+
+    ```c++
+    struct Shop
+    {
+        int         number;     //卡号
+        QString     name;       //用户名
+        std::string password;   //密码
+        Shop*       next;       //下个结点
+    };
+    ```
+ * 用户结点   
+    ```c++
+    struct User
+    {
+        int         number;     //卡号
+        QString     name;       //用户名
+        std::string password;   //密码
+        int         balance;    //余额
+        int         coupon;     //劵
+        User*       next;       //下个结点
+    };
+    ```
+
+### 2. 后端系统函数 
 
 | 函数名 | 功能 |
 |:-:|:-:|
@@ -122,7 +124,7 @@
 | `bool CheckPassword(string password);` | 校验密码 |
 | `int GetProfitByShopNum(int num);` | 获取店铺总盈利 |
 
-3. 前端界面函数
+### 3. 前端界面函数
 
 | 函数名|  功能 |
 | :--: | :--: |
@@ -444,7 +446,7 @@ void CCMIS::DeleteInf(Information *tempinf)
     }
 }
 ```
-### 6. 新建交易信息
+### 6. 新建交易信息示例
 ```c++
 int CCMIS::NewTransaction(int onum, int inum, int mon)
 {
@@ -557,10 +559,6 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
     return MESSAGE_TRANSACTION_UNKNOWN; //未知错误
 }
 ```
-### 7. 数据处理代码示例
-```c++
-
-```
 ## 7. 交互逻辑
 
   ![CCMIS_Organization](https://github.com/Kingrealer/CCIMS/wiki/images/CCIMS_Organization.jpeg)
@@ -621,3 +619,11 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
 ## 9. 总结
+
+### 刘威：
+
+### 王泽霖：
+
+### 陆子旭：
+
+首先要提的是自己通过自我摸索大致了解了c++的qt框架下的基本操作，熟悉了基本UI界面的构建。但总的来说对相关的代码构架优劣的判别仍旧知之甚少。而在此次学习中，也亦感到自己读取文档的能力仍有待加强，查询资料的效率依旧远远不够。乃至对最终的方案优化，依旧有悬而未决的疑惑。与此同时，也跟着大佬们大致了解了json的运用，了解到了一些闻所未闻的知识。另一方面，也对GitHub和markdown的操作有了更深的了解，大抵是额外的收获吧。
