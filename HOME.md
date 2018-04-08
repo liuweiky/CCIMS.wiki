@@ -14,16 +14,12 @@
 参与了结构体的设计，用户信息的生成；完成了UI界面的原型设计，处理了前端的窗口切换，及部分控件的响应事件；同时对部分代码进行测试与维护。
 ## 2. 程序要求
 1) 【增加】能够从文件中录入多次刷卡信息，也能够随时录入 1 次刷卡信息。注意：需要考虑各种类型的不规范、不合理或错误数据，如：序号位数不对，时间格式不对等。【重点考察】
-2) 【修改】能够随时修改 1 次刷卡信息。按照财务规范，如需修改错误的刷
-卡信息，应将当前错误消费予以退账后，再补充添加正确的消费记录。【重点考
-察】
+2) 【修改】能够随时修改 1 次刷卡信息。按照财务规范，如需修改错误的刷卡信息，应将当前错误消费予以退账后，再补充添加正确的消费记录。【重点考察】
 3) 【删除】能够随时删除 1 次刷卡信息。
 4) 【查询】能够按照顺序打印某人的刷卡信息（按照校园卡号检索）。
-5) 【统计】能够统计每个食堂、超市、浴池的累计营业额形成文件报表。【重
-点考察】
+5) 【统计】能够统计每个食堂、超市、浴池的累计营业额形成文件报表。【重点考察】
 6) 【补贴信息】能够统计所有补贴情况。
-7) 【某段时间范围内的刷卡信息】能够打印某段时间范围内的所有刷卡信息。
-【重点考察】
+7) 【某段时间范围内的刷卡信息】能够打印某段时间范围内的所有刷卡信息。【重点考察】
 8) 【存储】能够将当前系统中的所有信息保存到文件中。
 9) 其它你认为有用的附加功能，可酌情添加。
 
@@ -69,15 +65,13 @@
 
             ```c++
             //拷贝一条消费信息，从源src到目的dst
-            static void CopyOneInfo(const Information* src,Information* dst);   //复制信息
+            static void CopyOneInfo
+                   (const Information* src,Information* dst);   //复制信息
             //提取信息金钱
             static QString InfoToMoneyStr(Information* one_info);  
             //提取信息日期
             static QDateTime InfoToDateTime(Information* one_info); 
             ```
-
-            ​
-
     * 商户结点
 
         ```c++
@@ -89,7 +83,6 @@
             Shop*       next;       //下个结点
         };
         ```
-
      * 用户结点   
         ```c++
         struct User
@@ -102,8 +95,6 @@
             User*       next;       //下个结点
         };
         ```
-    ​
-
 2. 后端系统函数 
 
 | 函数名 | 功能 |
@@ -144,10 +135,6 @@
 | `QString get_Current_Table_Money();` | 遍历表格条目，将金额加和，生成筛选后的利润 |
 | ` void DelItem();` | 删除选定单元格所在行的消费信息 |
 | `void Table_Filtered_By_Date(QTableWidget *qtable = NULL)` | 将表格内显示的信息按时间筛选 |
-
-
-
-
 
 ## 5. 自定义常量名
 
@@ -359,8 +346,10 @@ void Table_Parent::show_One_Info_All(Information *one_info, int row_index)
     //每个项目转成QString
     QString InName  = mCCMIS->GetAllNameByNum(one_info->Inumber);
     QString OutName = mCCMIS->GetAllNameByNum(one_info->Onumber);
-    QString InNumStr = QString::number(one_info->Inumber).sprintf("%04d",one_info->Inumber);
-    QString OutNumStr = QString::number(one_info->Onumber).sprintf("%04d",one_info->Onumber);
+    QString InNumStr = QString::number(one_info->Inumber).
+                               sprintf("%04d",one_info->Inumber);
+    QString OutNumStr = QString::number(one_info->Onumber).
+                               sprintf("%04d",one_info->Onumber);
     QDateTime info_date_time = Information::InfoToDateTime(one_info);
     QString Date = info_date_time.toString("yyyy-MM-dd");
     QString Time = info_date_time.toString("hh:mm:ss");
