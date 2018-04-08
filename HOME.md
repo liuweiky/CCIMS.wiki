@@ -204,7 +204,120 @@ void CCMIS::DeleteInf(Information *tempinf)
     }
 }
 ```
-### 6. 数据处理代码示例
+### 6. 新建交易信息
+```c++
+int CCMIS::NewTransaction(int onum, int inum, int mon)
+{
+    if (mon <= 0)
+        return MESSAGE_TRANSACTION_MONEY_LOWER_THAN_ZERO;
+
+    User* u = GetUserByNum(onum);
+    if (u == NULL)
+        return MESSAGE_TRANSACTION_NO_USER;     //学生、教职工号不存在，交易失败
+
+    Shop* s = GetShopByNum(inum);
+    if (s == NULL)
+        return MESSAGE_TRANSACTION_NO_SHOP;     //商号不存在，交易失败
+
+    time_t tt = time(NULL);
+    tm* t= localtime(&tt);
+
+
+    if (inum / 1000 == GROUP_CANTEEN)           //收款方是食堂组
+    {
+        if (mon > 5000 || GetTotalCanteenConsumptionByDay
+                (t->tm_year + 1900, t->tm_mon + 1, t->tm_mday, onum) + mon > 10000)
+        {
+            return MESSAGE_TRANSACTION_OVERFLOW;    //超过每笔消费或单日限制
+        } else {    //交易条件具备，开始交易
+
+            if (u->balance < mon)  //余额不足
+                return MESSAGE_TRANSACTION_BALANCE_NOT_ENOUGH;
+
+            u->balance -= mon;
+            Information* info = BuildInfo(onum, inum, mon);
+            InsertInf(info);
+
+            if (u->number >= USER_TEA_EMP_BEGIN &&
+                    u->number <= USER_TEA_EMP_END &&
+                    mon > 2000)   //教职工单次消费超20
+            {
+                NewSubsidy(u);
+            } else {
+                JsonThread* jthread = new JsonThread(this, THREAD_TYPE_W_USER);
+                jthread->start();
+                jthread = new JsonThread(this, THREAD_TYPE_W_INFO);
+                jthread->start();
+            }
+            return MESSAGE_TRANSACTION_SUCCESS;
+        }
+    } else if (inum / 1000 == GROUP_MARKET) {   //收款方是超市组
+        if (GetTotalCanteenAndMarketConsumptionByDay
+                (t->tm_year + 1900, t->tm_mon + 1, t->tm_mday, onum) + mon > 10000)
+        {
+            return MESSAGE_TRANSACTION_OVERFLOW;    //超过单日限制
+        } else {
+            if (u->balance < mon)  //余额不足
+                return MESSAGE_TRANSACTION_BALANCE_NOT_ENOUGH;
+
+            u->balance -= mon;
+            Information* info = BuildInfo(onum, inum, mon);
+            InsertInf(info);
+
+            JsonThread* jthread = new JsonThread(this, THREAD_TYPE_W_USER);
+            jthread->start();
+            jthread = new JsonThread(this, THREAD_TYPE_W_INFO);
+            jthread->start();
+
+            return MESSAGE_TRANSACTION_SUCCESS;
+        }
+    } else if (inum / 1000 == GROUP_BATH) {
+        if (u->balance + u->coupon < mon)   //余额不足
+            return MESSAGE_TRANSACTION_BALANCE_NOT_ENOUGH;
+
+        if (mon < 200)
+            mon = 200;    //至少消费2元
+
+        if (u->coupon > 0)   //洗漱券有余额
+        {
+            if (u->coupon >= mon)   //洗漱券余额超过 mon
+            {
+                u->coupon -= mon;
+
+                Information* info = BuildInfo(onum, inum + 50, mon);    //转券账户
+                InsertInf(info);
+            } else {    //否则先扣coupon，再扣balance
+                u->balance -= (mon - u->coupon);
+
+                if (u->coupon != 0)
+                {
+                    //转券账户
+                    Information* info = BuildInfo(onum, inum + 50, u->coupon);
+                    InsertInf(info);
+                }
+
+                //转普通账户
+                Information* info = BuildInfo(onum, inum, mon - u->coupon);
+                InsertInf(info);
+
+                u->coupon = 0;
+            }
+        } else {
+            u->balance -= mon;
+        }
+
+        JsonThread* jthread = new JsonThread(this, THREAD_TYPE_W_USER);
+        jthread->start();
+        jthread = new JsonThread(this, THREAD_TYPE_W_INFO);
+        jthread->start();
+
+        return MESSAGE_TRANSACTION_SUCCESS;
+    }
+
+    return MESSAGE_TRANSACTION_UNKNOWN; //未知错误
+}
+```
+### 7. 数据处理代码示例
 ```c++
 
 ```
