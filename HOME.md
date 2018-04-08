@@ -133,8 +133,7 @@
 | `bool CheckPassword(string password);` | 校验密码 |
 | `int GetProfitByShopNum(int num);` | 获取店铺总盈利 |
 
-
-2. 前端界面函数
+3. 前端界面函数
 
 | 函数名|  功能 |
 | :--: | :--: |
@@ -152,50 +151,7 @@
 
 
 
-## 4. 自定义结构体和常量名
-* `struct_funcs.h`
-```c++
-struct Information          //交易信息表结点
-{
-    std::string  tag;       //流水号
-    unsigned int year;      //年
-    unsigned int month;     //月
-    unsigned int day;       //日
-    unsigned int hour;      //时
-    unsigned int minute;    //分
-    unsigned int second;    //秒
-    unsigned int Onumber;   //出账卡号
-    unsigned int Inumber;   //收账卡号
-    unsigned int money;     //交易额
-    Information* next;      //下个结点
-    
-    static void CopyOneInfo(const Information* src,Information* dst);   //复制信息
-    static QString InfoToMoneyStr(Information* one_info);   //提取信息日期
-    static QDateTime InfoToDateTime(Information* one_info); //提取信息金钱
-};
-```
-
-```c++
-struct Shop                 //店铺表结点
-{
-    int         number;     //卡号
-    QString     name;       //用户名
-    std::string password;   //密码
-    Shop*       next;       //下个结点
-};
-```
-
-```c++
-struct User                 //用户表结点
-{
-    int         number;     //卡号
-    QString     name;       //用户名
-    std::string password;   //密码
-    int         balance;    //余额
-    int         coupon;     //劵
-    User*       next;       //下个结点
-};
-```
+## 5. 自定义常量名
 
 * `ccims.cpp`
 ```c++
@@ -260,7 +216,8 @@ const int CCMIS::THREAD_TYPE_W_INFO = 1;
 const int CCMIS::THREAD_TYPE_W_SHOP = 2;
 const int CCMIS::THREAD_TYPE_W_USER = 3;
 ```
-## 5. 程序代码与注释
+## 6. 程序代码与注释
+
 ### 1. 界面代码示例
 * `mainwindow.h`
 ```c++
@@ -617,11 +574,11 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 ```c++
 
 ```
-## 6. 交互逻辑
+## 7. 交互逻辑
 
   ![CCMIS_Organization](https://github.com/Kingrealer/CCIMS/wiki/images/CCIMS_Organization.jpeg)
 
-## 7. 实验结果展示
+## 8. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
 
@@ -676,4 +633,4 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 8. 总结
+## 9. 总结
