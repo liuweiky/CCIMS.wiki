@@ -46,10 +46,26 @@
 * 实验地点：吉林大学
 * 实验环境：Qt5.10.1
 ## 3. 算法设计与分析
-* 基于题目要求，我们创建了3个表来维护系统。在其中，一个表用于存储每次的消费记录；一个表用于存储用户信息；一个表用于存储商户信息。在外存中，用json存储数据，在内存中用链表实现。并利用qt库实现简单界面。
-* 在界面上，通过父子窗口实现界面的切换；并利用qt的信号槽机制，达成各类事件，如点击按钮、计算时间、刷新数据等功能的实现；同样的，对qt原有控件进行了延伸拓展，通过指针组合自带控件，使其更方便的为本题所用；进一步的，通过对输入窗口的限制输入，有效减少了非法输入的存在，简化了程序的编写与维护。
-* 在读取数据上，利用json简洁和清晰的层次结构，易于人阅读和编写，同时也易于机器解析和生成，从而有效地提升了效率。在面对上万数据处理时，通过另开读取线程的方式，缓减ui界面的运行压力。
-* 在数据处理上，严格判断了相关数据的条件，基于链表，进行了整体的数据排序与筛选。其中三个表的存储模式，在数据冗余和处理时间上达成了较好的平衡，提高了程序的可靠性。对关键事件的处理上，用嵌套的判断语句严格判断与执行，保证了程序的可靠性。
+* 整题考虑使用Qt做界面，C语言写后端。所以整个系统分为两部分：前端界面和后端系统
+
+* 首先考虑后端：基于题目要求，我们在内存中创建三个链表保存数据，其一用户，其二商户，其三消费记录，分别对应外存中三个json数据文件。
+
+* 后端中内存中维护三个链表：
+
+  * 其一用户结点，保存用户名，用户编号，用户密码，卡内余额，洗漱券余额（如果是学生）；
+  * 其二商户结点：保存商户名，商户号，商户密码，此外，对每个大商铺均设置有用于统计整个大商铺的用户。对于洗漱间商户，考虑到可能出账源不同（洗漱券或者卡内余额），特别设置了单独的用券洗漱账户，该账户无法登陆，编号为洗漱间编号 + 50 ，与洗漱间一一对应，有效地解决了用券洗漱的问题 。//todo
+  * 其三消费信息结点：保存消费日期、时间，入账用户号，出帐用户号，消费金额，消费流水号（该流水号由上述数据唯一生成，作为查找消费信息的凭据）
+  * 在数据处理上，严格判断了相关数据的条件，基于链表，进行了整体的数据排序与筛选。其中三个表的存储模式，在数据冗余和处理时间上达成了较好的平衡，提高了程序的可靠性。对关键事件的处理上，用嵌套的判断语句严格判断与执行，保证了程序的可靠性。
+
+* 后端中外存使用 json 保存数据：其优点是，简洁和清晰的层次结构，首先易于人阅读和编写，同时 json 也是文本文件，易于机器解析和生成。
+
+* 此外，同时我们使用多线程方式读写文件，读写文件线程与显示操作线程独立，有效地缓减前端界面的运行压力。
+
+* 其次考虑前端界面，我们选择用Qt库做图形界面，通过父子窗口实现界面的切换；并利用qt的信号槽机制，达成各类事件，如点击按钮、计算时间、刷新数据等功能的实现；同样的，对qt原有控件进行了延伸拓展，通过指针组合自带控件，使其更方便的为本题所用；进一步的，通过对输入窗口的限制输入，有效减少了非法输入的存在，简化了程序的编写与维护。
+
+  * 在关键信息的输入上，用正则表达式方式禁止非法输入，同时多重条件判断也增强了输入可靠性。//todo 前端再说一些
+
+  ​
 ## 4. 程序代码与注释
 ### 1. 界面代码示例
 * mainwindow.h
@@ -62,19 +78,15 @@ class MainWindow;
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
-
 public:
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();
-
 //信号，用于产生相关事件
 public slots:
     void time_dispose();
     void on_pushButton_clicked();
-
 protected:
     void closeEvent(QCloseEvent *event) override;
-
 private:
     Ui::MainWindow *ui;
     CCMIS* mCCMIS;
@@ -86,8 +98,13 @@ MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
+    //关联enter键
+    QShortcut *en_key=new QShortcut(QKeySequence(Qt::Key_Enter),this);
+    connect(en_key,SIGNAL(activated()),this,SLOT(on_pushButton_clicked()));
+    QShortcut *re_key=new QShortcut(QKeySequence(Qt::Key_Return),this);
+    connect(re_key,SIGNAL(activated()),this,SLOT(on_pushButton_clicked()));
+    //创建系统
     ui->setupUi(this);
-
     mCCMIS = new CCMIS();
 
     //时间处理
@@ -169,6 +186,48 @@ bool CCMIS::ReadInf(string filename)
 ```
 ### 3. 表格功能基本代码示例
 ```c++
+void Table_Parent::init_Subsidy_Header()
+{
+
+    mTable->setColumnCount(6);
+    mTable->setHorizontalHeaderLabels(
+           QStringList()<<"日期" <<"时间" <<"入帐号"<<"被补助人"<<"金额"<<"流水号");
+    mTable->horizontalHeader()->setStretchLastSection(true); //就是这个地方
+    int RowCount = 0;
+    Information* iter = mCCMIS->GetInfoPointer() ->next;
+    while(iter!=NULL){
+        if(iter->Onumber == 2)
+            show_One_Info_Same_Num(iter,RowCount,iter->Inumber);
+        iter = iter->next;
+    }
+    RowCount = 0;
+    return;
+}
+void Table_Parent::show_One_Info_All(Information *one_info, int row_index)
+{
+    //每个项目转成QString
+    QString InName  = mCCMIS->GetAllNameByNum(one_info->Inumber);
+    QString OutName = mCCMIS->GetAllNameByNum(one_info->Onumber);
+    QString InNumStr = QString::number(one_info->Inumber).sprintf("%04d",one_info->Inumber);
+    QString OutNumStr = QString::number(one_info->Onumber).sprintf("%04d",one_info->Onumber);
+    QDateTime info_date_time = Information::InfoToDateTime(one_info);
+    QString Date = info_date_time.toString("yyyy-MM-dd");
+    QString Time = info_date_time.toString("hh:mm:ss");
+    QString Money = Information::InfoToMoneyStr(one_info);
+    QString tag = QString::fromLocal8Bit(one_info->tag.data());
+    //插入一行
+    mTable->insertRow(row_index);
+
+   // 参见顺序<<"日期" <<"时间" <<"出账号"<<"出账账户"<<"入账号"<<"入账账户"<<"金额"
+    mTable->setItem(row_index,0,new QTableWidgetItem(Date));
+    mTable->setItem(row_index,1,new QTableWidgetItem(Time));
+    mTable->setItem(row_index,2,new QTableWidgetItem(OutNumStr));
+    mTable->setItem(row_index,3,new QTableWidgetItem(OutName));
+    mTable->setItem(row_index,4,new QTableWidgetItem(InNumStr));
+    mTable->setItem(row_index,5,new QTableWidgetItem(InName));
+    mTable->setItem(row_index,6,new QTableWidgetItem(Money));
+    mTable->setItem(row_index,7,new QTableWidgetItem(tag));
+}
 
 ```
 ### 4. 链表插入算法示例
