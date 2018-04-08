@@ -6,14 +6,14 @@
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 刘  威 | 21160538 | 51160923 | ？% | A | ？|
 | 王泽霖 | 21160237 | 32160722 | ？% | A | ？|
-| 陆子旭 | 21160439 | 51160420 | ？% | A | ？|
+| 陆子旭 | 21160439 | 51160420 | 30% | A | ？|
 ## <h2 id="1">1. 任务分工</h2>
 
 ### 刘威：
 ### 王泽霖：
 ### 陆子旭：
 参与了结构体的设计，用户信息的生成；完成了UI界面的原型设计，处理了前端的窗口切换，及部分控件的响应事件；同时对部分代码进行测试与维护。
-## 2. 程序要求
+## <h2 id="2">2. 程序要求</h2>
 1) 【增加】能够从文件中录入多次刷卡信息，也能够随时录入 1 次刷卡信息。注意：需要考虑各种类型的不规范、不合理或错误数据，如：序号位数不对，时间格式不对等。【重点考察】
 2) 【修改】能够随时修改 1 次刷卡信息。按照财务规范，如需修改错误的刷卡信息，应将当前错误消费予以退账后，再补充添加正确的消费记录。【重点考察】
 3) 【删除】能够随时删除 1 次刷卡信息。
@@ -24,7 +24,7 @@
 8) 【存储】能够将当前系统中的所有信息保存到文件中。
 9) 其它你认为有用的附加功能，可酌情添加。
 
-## 3. 程序设计与分析
+## <h2 id="3">3. 程序设计与分析</h2>
 * 整题考虑使用Qt做界面，C语言写后端。所以整个系统分为两部分：前端界面和后端系统
 
 * 首先考虑后端：基于题目要求，我们在内存中创建三个链表保存数据，其一用户，其二商户，其三消费记录，分别对应外存中三个json数据文件。
@@ -42,8 +42,8 @@
 * 其次考虑前端界面，我们选择用Qt库做图形界面，通过父子窗口实现界面的切换；并利用qt的信号槽机制，达成各类事件，如点击按钮、计算时间、刷新数据等功能的实现；同样的，对qt原有控件进行了延伸拓展，通过指针组合自带控件，使其更方便的为本题所用；进一步的，通过对输入窗口的限制输入，有效减少了非法输入的存在，简化了程序的编写与维护。
   * 在关键信息的输入上，用正则表达式方式禁止非法输入，同时多重条件判断也增强了输入可靠性。
 
-## 4. 函数原型表
-### 1. 结构体定义
+## <h2 id="4">4. 函数原型表</h2>
+### <h3 id="4.1">1. 结构体定义</h3>
 
 * 消费信息结点 
     ``` c++
@@ -98,7 +98,7 @@
     };
     ```
 
-### 2. 后端系统函数 
+### <h3 id="4.2">2. 后端系统函数</h3> 
 
 | 函数名 | 功能 |
 |:-:|:-:|
@@ -125,7 +125,7 @@
 | `bool CheckPassword(string password);` | 校验密码 |
 | `int GetProfitByShopNum(int num);` | 获取店铺总盈利 |
 
-### 3. 前端界面函数
+### <h3 id="4.3">3. 前端界面函数</h3>
 
 | 函数名|  功能 |
 | :--: | :--: |
@@ -139,7 +139,7 @@
 | ` void DelItem();` | 删除选定单元格所在行的消费信息 |
 | `void Table_Filtered_By_Date(QTableWidget *qtable = NULL)` | 将表格内显示的信息按时间筛选 |
 
-## 5. 自定义常量名
+## <h2 id="5">5. 自定义常量名</h2>
 
 * `ccims.cpp`
 ```c++
@@ -204,9 +204,9 @@ const int CCMIS::THREAD_TYPE_W_INFO = 1;
 const int CCMIS::THREAD_TYPE_W_SHOP = 2;
 const int CCMIS::THREAD_TYPE_W_USER = 3;
 ```
-## 6. 程序代码与注释
+## <h2 id="6">6. 程序代码与注释</h2>
 
-### 1. 界面代码示例
+### <h3 id="6.1">1. 界面代码示例</h3>
 * mainwindow.h
 ```c++
 //qt库的基本运用
@@ -257,7 +257,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->UserNameLineEdit->setValidator(validator);//界面输入控制
 }
 ```
-### 2. json相关代码示例
+### <h3 id="6.2">2. json相关代码示例</h3>
 ```c++
 //由链表生成 json
 jsonxx::Array CCMIS::LinkListToJson(Information* info_list)
@@ -323,7 +323,7 @@ bool CCMIS::ReadInf(string filename)
     return true;
 }
 ```
-### 3. 表格功能基本代码示例
+### <h3 id="6.3">3. 表格功能基本代码示例</h3>
 ```c++
 void Admin_Table::init_Table_Header()
 {
@@ -405,7 +405,7 @@ void Table_Parent::export_Table_To_CSV(){
 }
 
 ```
-### 4. 链表插入算法示例
+### <h3 id="6.4">4. 链表插入算法示例</h3>
 ```c++
 void CCMIS::InsertInf(Information* tempinf)
 {
@@ -423,7 +423,7 @@ void CCMIS::InsertInf(Information* tempinf)
     totalInfoCount++;
 }
 ```
-### 5. 链表删除算法示例
+### <h3 id="6.5">5. 链表删除算法示例</h3>
 ```c++
 void CCMIS::DeleteInf(Information *tempinf)
 {
@@ -447,7 +447,7 @@ void CCMIS::DeleteInf(Information *tempinf)
     }
 }
 ```
-### 6. 新建交易信息示例
+### <h3 id="6.6">6. 新建交易信息示例</h3>
 ```c++
 int CCMIS::NewTransaction(int onum, int inum, int mon)
 {
@@ -560,11 +560,11 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
     return MESSAGE_TRANSACTION_UNKNOWN; //未知错误
 }
 ```
-## 7. 交互逻辑
+## <h2 id="7">7. 交互逻辑</h2>
 
   ![CCMIS_Organization](https://github.com/Kingrealer/CCIMS/wiki/images/CCIMS_Organization.jpeg)
 
-## 8. 实验结果展示
+## <h2 id="8">8. 实验结果展示</h2>
 ### 1. 登陆窗口
 * 主窗口
 
@@ -619,7 +619,7 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 9. 总结
+## <h2 id="9">9. 总结</h2>
 
 ### 刘威：
 
