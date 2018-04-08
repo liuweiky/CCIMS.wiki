@@ -41,7 +41,115 @@
 | bool CheckPassword(string password); | 校验密码 |
 | int GetProfitByShopNum(int num); | 获取店铺总盈利 |
 
-## 4. 程序代码与注释
+## 4. 自定义结构体和常量名
+* struct_funcs.h
+```c++
+struct Information          //交易信息表结点
+{
+    std::string  tag;       //流水号
+    unsigned int year;      //年
+    unsigned int month;     //月
+    unsigned int day;       //日
+    unsigned int hour;      //时
+    unsigned int minute;    //分
+    unsigned int second;    //秒
+    unsigned int Onumber;   //出账卡号
+    unsigned int Inumber;   //收账卡号
+    unsigned int money;     //交易额
+    Information* next;      //下个结点
+    
+    static void CopyOneInfo(const Information* src,Information* dst);   //复制信息
+    static QString InfoToMoneyStr(Information* one_info);   //提取信息日期
+    static QDateTime InfoToDateTime(Information* one_info); //提取信息金钱
+};
+```
+
+```c++
+struct Shop                 //店铺表结点
+{
+    int         number;     //卡号
+    QString     name;       //用户名
+    std::string password;   //密码
+    Shop*       next;       //下个结点
+};
+```
+
+```c++
+struct User                 //用户表结点
+{
+    int         number;     //卡号
+    QString     name;       //用户名
+    std::string password;   //密码
+    int         balance;    //余额
+    int         coupon;     //劵
+    User*       next;       //下个结点
+};
+```
+
+* ccims.cpp
+```c++
+//自定义常量
+const string CCMIS::BACKBUTTON_PICTURE_NAME = "BackButton.png";
+
+const string CCMIS::OUT_FILE_NAME   = "user.csv";
+const string CCMIS::USER_FILE_NAME  = "user.json";
+const string CCMIS::SHOP_FILE_NAME  = "shop.json";
+const string CCMIS::INFO_FILE_NAME  = "info.json";
+
+const string CCMIS::JSON_KEY_NUMBER  = "number";
+const string CCMIS::JSON_KEY_NAME  = "name";
+const string CCMIS::JSON_KEY_PASSWORD  = "password";
+const string CCMIS::JSON_KEY_BALANCE  = "balance";
+const string CCMIS::JSON_KEY_COUPON  = "coupon";
+
+const string CCMIS::JSON_KEY_TAG = "tag";
+const string CCMIS::JSON_KEY_YEAR = "year";
+const string CCMIS::JSON_KEY_MONTH = "month";
+const string CCMIS::JSON_KEY_DAY = "day";
+const string CCMIS::JSON_KEY_HOUR = "hour";
+const string CCMIS::JSON_KEY_MINUTE = "minute";
+const string CCMIS::JSON_KEY_SECOND = "second";
+const string CCMIS::JSON_KEY_ONUMBER = "onumber";
+const string CCMIS::JSON_KEY_INUMBER = "inumber";
+const string CCMIS::JSON_KEY_MONEY = "money";
+
+const int CCMIS::SUPERUSER_BEGIN = 0;
+const int CCMIS::SUPERUSER_END = 999;
+const int CCMIS::SHOP_CANTEEN_BEGIN = 1101;
+const int CCMIS::SHOP_CANTEEN_END = 1999;
+const int CCMIS::SHOP_MARKET_BEGIN = 2101;
+const int CCMIS::SHOP_MARKET_END = 2999;
+const int CCMIS::SHOP_BATH_BEGIN = 3101;
+const int CCMIS::SHOP_BATH_END = 3999;
+const int CCMIS::SHOP_BEGIN = 1000;
+const int CCMIS::SHOP_END = 3999;
+const int CCMIS::USER_TEA_EMP_BEGIN = 5000;
+const int CCMIS::USER_TEA_EMP_END = 6999;
+const int CCMIS::USER_BEGIN = 4000;
+const int CCMIS::USER_END = 6999;
+
+const int CCMIS::MESSAGE_TRANSACTION_SUCCESS = 0;
+const int CCMIS::MESSAGE_TRANSACTION_NO_USER = -1;
+const int CCMIS::MESSAGE_TRANSACTION_NO_SHOP = -2;
+const int CCMIS::MESSAGE_TRANSACTION_OVERFLOW = -3;
+const int CCMIS::MESSAGE_TRANSACTION_BALANCE_NOT_ENOUGH = -4;
+const int CCMIS::MESSAGE_TRANSACTION_MONEY_LOWER_THAN_ZERO = -5;
+const int CCMIS::MESSAGE_TRANSACTION_UNKNOWN = -6;
+
+const int CCMIS::GROUP_SUPERUSER = 0;
+const int CCMIS::GROUP_CANTEEN = 1;
+const int CCMIS::GROUP_MARKET = 2;
+const int CCMIS::GROUP_BATH = 3;
+
+const int CCMIS::THREAD_TYPE_R_INFO = -1;
+const int CCMIS::THREAD_TYPE_R_SHOP = -2;
+const int CCMIS::THREAD_TYPE_R_USER = -3;
+
+const int CCMIS::THREAD_TYPE_W_INFO = 1;
+const int CCMIS::THREAD_TYPE_W_SHOP = 2;
+const int CCMIS::THREAD_TYPE_W_USER = 3;
+```
+## 5. 程序代码与注释
 ### 1. 界面代码示例
 * mainwindow.h
 ```c++
@@ -321,7 +429,7 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 ```c++
 
 ```
-## 5. 实验结果展示
+## 6. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
 
@@ -376,4 +484,4 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 6. 总结
+## 7. 总结
