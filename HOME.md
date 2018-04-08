@@ -14,7 +14,34 @@
 * 在界面上，通过父子窗口实现界面的切换；并利用qt的信号槽机制，达成各类事件，如点击按钮、计算时间、刷新数据等功能的实现；同样的，对qt原有控件进行了延伸拓展，通过指针组合自带控件，使其更方便的为本题所用；进一步的，通过对输入窗口的限制输入，有效减少了非法输入的存在，简化了程序的编写与维护。
 * 在读取数据上，利用json简洁和清晰的层次结构，易于人阅读和编写，同时也易于机器解析和生成，从而有效地提升了效率。在面对上万数据处理时，通过另开读取线程的方式，缓减ui界面的运行压力。
 * 在数据处理上，严格判断了相关数据的条件，基于链表，进行了整体的数据排序与筛选。其中三个表的存储模式，在数据冗余和处理时间上达成了较好的平衡，提高了程序的可靠性。对关键事件的处理上，用嵌套的判断语句严格判断与执行，保证了程序的可靠性。
-## 3. 程序代码与注释
+
+## 3. 函数原型表
+| 函数名 | 功能 |
+|:-:|:-:|
+| bool ReadInf(string filename); | 读入整个信息表文件 |
+| bool WriteInf(string filename, Information *info_list = NULL); | 写出指定信息表文件 |
+| void InsertInf(Information* tempinf); | 插入单个信息节点到信息表 |
+| void DeleteInf(Information* tempinf); | 删除单个信息节点 |
+| int GetTotalCanteenConsumptionByDay(int year, int month, int day,int num); | 获取当日食堂消费额 |
+| int GetTotalCanteenAndMarketConsumptionByDay(int year, int month, int day,int num); | 获取当日食堂和超市消费额 |
+| User* GetUserByNum(int num); | 通过卡号获取用户指针 |
+| Shop* GetShopByNum(int num); | 通过卡号获取商户指针 |
+| int NewTransaction(int onum, int inum, int mon); | 新建消费交易记录，先减少onum的余额，增加inum的余额（可选），并生成流水号、info，插入到表，更新user.json、info.json，返回是否交易成功，money要乘以100 |
+| bool NewRefund(Information* tempinf); | 撤销某条交易信息 |
+| int NewSubsidy(User* u); | 新建补贴交易 |
+| bool NewRecharge(int num, int money); | 新建充值记录 |
+| string GenerateTag(int onum, int inum, int mon); | 根据当前时间生成流水号，money要乘以100 |
+| string GenerateTag(int year, int month, int day, int hour, int min, int sec, int onum, int inum, int mon); | 手动生成流水号，money要乘以100 |
+| Information* BuildInfo(int onum, int inum, int mon); | 以当前时间快速构建Info节点 |
+| Information* BuildInfo(int year, int month, int day, int hour,  int min, int sec, int onum, int inum, int mon); | 指定时间快速构建Info节点 |
+| void SearchNumber(int id);   | 根据卡号输出信息 |
+| void SearchTime(int startdate, int startime, int finishdate, int finishtime);  | 根据时间输出信息 |
+| Information* SearchInfoByInum (int inum = 0, unsigned long start_date_num = 0, unsigned int start_time_num = 0 , unsigned long finish_date_num = 99999999, unsigned int finish_time_num = 9999 ); | 默认返回所有补贴信息 |
+| Information* SearchInfoByOnum (int onum = 2, unsigned long start_date_num = 0, unsigned int start_time_num = 0 , unsigned long finish_date_num = 99999999, unsigned int finish_time_num = 9999 ); | 默认返回所有补贴信息 |
+| bool CheckPassword(string password); | 校验密码 |
+| int GetProfitByShopNum(int num); | 获取店铺总盈利 |
+
+## 4. 程序代码与注释
 ### 1. 界面代码示例
 * mainwindow.h
 ```c++
@@ -181,7 +208,7 @@ void CCMIS::DeleteInf(Information *tempinf)
 ```c++
 
 ```
-## 4. 实验结果展示
+## 5. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
 
@@ -236,4 +263,4 @@ void CCMIS::DeleteInf(Information *tempinf)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 5. 总结
+## 6. 总结
