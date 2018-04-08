@@ -217,7 +217,7 @@ const int CCMIS::THREAD_TYPE_W_USER = 3;
 ## 6. 程序代码与注释
 
 ### 1. 界面代码示例
-* `mainwindow.h`
+* mainwindow.h
 ```c++
 //qt库的基本运用
 namespace Ui {
@@ -241,7 +241,7 @@ private:
     CCMIS* mCCMIS;
 };
 ```
-* `mainwindow.cpp`
+* mainwindow.cpp
 ```c++
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
