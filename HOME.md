@@ -431,6 +431,8 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 ```
 ## 6. 交互逻辑
 
+  ![CCMIS_Organization](https://github.com/Kingrealer/CCIMS/wiki/images/CCIMS_Organization.jpeg)
+
 ## 7. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
