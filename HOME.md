@@ -429,7 +429,9 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 ```c++
 
 ```
-## 6. 实验结果展示
+## 6. 交互逻辑
+
+## 7. 实验结果展示
 ### 1. 登陆窗口
 * 主窗口
 
@@ -484,4 +486,4 @@ int CCMIS::NewTransaction(int onum, int inum, int mon)
 - 进度条
 
   ![ProgressDialog](https://github.com/Kingrealer/CCIMS/wiki/images/ProgressDialog.png)
-## 7. 总结
+## 8. 总结
